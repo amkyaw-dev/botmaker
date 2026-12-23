@@ -1,0 +1,73 @@
+/* ============================================================
+   Search Bar (editorial, hairline)
+   ============================================================ */
+.search-box { position: relative; margin-bottom: 18px; }
+.search-box input {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  padding: 10px 14px 10px 40px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 160ms ease;
+}
+.search-box input:focus { border-color: var(--accent-terracotta); }
+.search-box input::placeholder { color: var(--text-secondary); }
+.search-box .search-ic {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  display: inline-flex;
+}
+.search-empty { text-align: center; color: var(--text-secondary); padding: 40px 10px; font-family: var(--font-serif); font-size: 18px; }
+
+/* Floating Install-App button (draggable) */
+.pwa-fab {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pwa-fab__btn {
+  width: 48px; height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%;
+  background: var(--accent-terracotta);
+  color: #fff;
+  cursor: grab;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.pwa-fab__btn:hover { background: var(--accent-hover); }
+.pwa-fab__btn:active { transform: scale(.94); }
+.pwa-fab.is-dragging .pwa-fab__btn { cursor: grabbing; transition: none; }
+.pwa-fab__label {
+  position: absolute; top: 50%;
+  transform: translateY(-50%) scale(.94);
+  opacity: 0; pointer-events: none;
+  white-space: nowrap;
+  padding: 8px 13px;
+  font: 500 13px/1 var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .16);
+  cursor: pointer;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.pwa-fab.open .pwa-fab__label {
+  opacity: 1; pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+.pwa-fab.label-left .pwa-fab__label { right: calc(48px + 10px); }
+.pwa-fab.label-right .pwa-fab__label { left: calc(48px + 10px); }

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting… | AmkyawDev Bot Documentary</title>
+  <style>
+    body { background:#E9E9E6; color:#171717; font-family:system-ui,sans-serif; display:grid; place-items:center; height:100vh; margin:0; }
+    a { color:#D97757; font-weight:600; }
+    @media (prefers-color-scheme: dark) { body { background:#0E0E0E; color:#EDEDEB; } }
+  </style>
+  <script>
+    // SPA fallback: hash ကို ထိန်းပြီး index.html သို့ ပြန်ပို့
+    const path = location.pathname;
+    const base = path.substring(0, path.lastIndexOf('/'));
+    location.replace(base + '/index.html' + location.search + location.hash);
+  </script>
+</head>
+<body>
+  <p>Redirecting… <a href="/index.html">click here</a></p>
+</body>
+</html>

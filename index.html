@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AmkyawDev Bot Documentary — Telegram Bot ကို Python နဲ့ တည်ဆောက်နည်း</title>
+  <meta name="description" content="Telegram Bot 20 မျိုး လုပ်နည်းနဲ့ Python သင်ခန်းစာ 30 ခု — AmkyawDev Bot Documentary" />
+  <meta name="theme-color" content="#D97757" />
+
+  <!-- Google Fonts (newsreader / inter / jetbrains mono / noto sans myanmar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Myanmar:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="manifest" href="manifest.json?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png?v=2" />
+  <link rel="icon" href="assets/favicon/favicon.ico?v=2" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=2" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pixel-nav.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/code-block.css" />
+  <link rel="stylesheet" href="css/search.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#/" class="logo" data-route="/">
+          <img src="assets/icons/logo.svg?v=2" alt="AmkyawDev logo" class="logo-img" />
+          <span class="logo-text">Amkyaw<em>Dev</em></span>
+        </a>
+        <button class="icon-btn sidebar-close" id="drawerClose" aria-label="Close menu">
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main">
+        <a class="nav-item" data-route="/" href="#/">
+          <span class="nav-icon" data-icon="home" data-size="18"></span> ပင်မစာမျက်နှာ
+        </a>
+      </nav>
+
+      <div class="sidebar-section-title">Bot လုပ်နည်းများ</div>
+      <div class="sidebar-bots" id="sidebarBots"><!-- 1–30 bots + 31 Lessons --></div>
+
+      <div class="sidebar-section-title">အခြား</div>
+      <nav class="sidebar-nav" aria-label="Secondary">
+        <a class="nav-item" data-route="/docs" href="#/docs">
+          <span class="nav-icon" data-icon="file" data-size="18"></span> Docs &amp; Guide
+        </a>
+      </nav>
+      <div class="sidebar-section-title">Lessons Categories</div>
+      <div class="sidebar-cats" id="sidebarCats"><!-- injected --></div>
+
+      <div class="sidebar-footer">
+        <div class="mini-progress" id="progressMini">
+          <div class="mini-bar"><span id="progressBarFill"></span></div>
+          <span class="mini-label" id="progressLabel">0%</span>
+        </div>
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span data-icon="moon" data-size="18"></span>
+        </button>
+      </div>
+    </aside>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- ===== Main ===== -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn hamburger" id="menuToggle" aria-label="Open menu">
+          <span data-icon="menu" data-size="20"></span>
+        </button>
+        <div class="search-box">
+          <span class="search-ic" data-icon="search" data-size="18"></span>
+          <input id="searchInput" type="search" placeholder="ရှာရန်…  (⌘K)" autocomplete="off" />
+        </div>
+        <button class="icon-btn theme-toggle" id="themeToggleTop" aria-label="Toggle theme">
+          <span data-icon="moon" data-size="18"></span>
+        </button>
+      </header>
+
+      <div id="app" class="content"></div>
+
+      <footer class="main-footer">
+        <p>AmkyawDev Bot Documentary — Telegram Bot တည်ဆောက်မှု မှတ်တမ်း</p>
+        <p class="footer-sub">Made with care by <strong>AmkyawDev</strong> · MIT License</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===== Bottom nav (mobile) ===== -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile">
+    <a class="mb-item" data-route="/" href="#/"><span class="mb-ic" data-icon="home" data-size="20"></span><span class="mb-label">Home</span></a>
+    <a class="mb-item" data-route="/bots" href="#/bots"><span class="mb-ic" data-icon="bot" data-size="20"></span><span class="mb-label">Bots</span></a>
+    <a class="mb-item" data-route="/lessons" href="#/lessons"><span class="mb-ic" data-icon="book" data-size="20"></span><span class="mb-label">Lessons</span></a>
+    <a class="mb-item" data-route="/docs" href="#/docs"><span class="mb-ic" data-icon="file" data-size="20"></span><span class="mb-label">Docs</span></a>
+  </nav>
+
+  <!-- Script load order -->
+  <script src="js/data/lessons.js"></script>
+  <script src="js/data/categories.js"></script>
+  <script src="js/data/bots.js"></script>
+  <script src="js/data/docs.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/copy-code.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
