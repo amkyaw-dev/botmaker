@@ -1,5 +1,5 @@
 /* AmkyawDev Bot Documentary — Offline Service Worker */
-const CACHE_VERSION = 'amkyawdev-v3.4';
+const CACHE_VERSION = 'amkyawdev-v3.5';
 const CORE_ASSETS = [
   './',
   './index.html',
