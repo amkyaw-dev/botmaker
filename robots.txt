@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amkyawdev.github.io/amkyawdev-bot-documentary/sitemap.xml

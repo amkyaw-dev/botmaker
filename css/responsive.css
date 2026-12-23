@@ -1,0 +1,176 @@
+/* ============================================================
+   Responsive — Breakpoints + Wave Mobile Nav
+   ============================================================ */
+
+.drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.drawer-overlay.open { display: block; opacity: 1; }
+
+/* ============================================================
+   Mobile "Wave" Bottom Nav  (floating capsule + expanding pill)
+   Shown on <=960px, or when <body class="preview-mobile"> for desktop preview
+   ============================================================ */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 55;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: min(336px, calc(100vw - 20px));
+  padding: 8px;
+  box-sizing: border-box;
+  background: var(--nav-capsule);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .16);
+}
+
+.mb-item {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  width: 56px;
+  border-radius: 999px;
+  color: var(--nav-icon);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    width 460ms cubic-bezier(.34, 1.56, .64, 1),
+    color 240ms ease;
+}
+.mb-item:hover { text-decoration: none; color: var(--text-primary); }
+
+.mb-item .mb-ic { display: inline-flex; align-items: center; justify-content: center; }
+.mb-item .mb-ic .ic { display: block; }
+
+.mb-label {
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    max-width 420ms cubic-bezier(.34, 1.56, .64, 1),
+    margin-left 420ms cubic-bezier(.34, 1.56, .64, 1),
+    opacity 200ms ease;
+}
+
+/* active pill background — pastel "wave" gradient */
+.mb-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--wave-grad);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity 220ms ease, transform 380ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.mb-item.active {
+  width: 126px;
+  color: var(--nav-pill-ink);
+}
+.mb-item.active:hover { color: var(--nav-pill-ink); }
+.mb-item.active .mb-label { max-width: 88px; margin-left: 8px; opacity: 1; }
+.mb-item.active::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: wavePan 6s linear infinite;
+}
+
+/* pulse when the pill arrives on a new item */
+.mb-item.wave::before {
+  animation: wavePulse 620ms cubic-bezier(.34, 1.56, .64, 1), wavePan 6s linear infinite 620ms;
+}
+
+@keyframes wavePulse {
+  0%   { transform: scale(.84); }
+  55%  { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+@keyframes wavePan {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-item, .mb-item::before, .mb-label { transition-duration: 1ms; }
+  .mb-item.active::before, .mb-item.wave::before { animation: none; }
+}
+
+/* Desktop preview helper: ?mobile=1 adds .preview-mobile to <body> */
+.preview-mobile .bottom-nav { display: flex; }
+
+/* ---------------- Tablet / Mobile (< 960px) ---------------- */
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: min(320px, 86vw);
+    height: 100dvh;
+    transform: translateX(-105%);
+    transition: transform 260ms cubic-bezier(.32,.72,.28,1);
+    z-index: 60;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-close { display: inline-flex; }
+  .hamburger { display: inline-flex; }
+  .sidebar-bots { max-height: none; }
+
+  .content { padding: 22px 18px 100px; max-width: none; }
+
+  .bottom-nav { display: flex; }
+
+  .docs-grid { grid-template-columns: 1fr; }
+  .docs-toc { position: static; }
+  .main-footer { padding-bottom: 92px; }
+  .pwa-install { bottom: 84px; right: 16px; }
+}
+
+/* ---------------- Small phones (< 480px) ---------------- */
+@media (max-width: 480px) {
+  .hero { padding: 16px 2px 24px; }
+  .lesson-hero { padding: 22px 18px; }
+  .topbar { padding: 10px 12px; }
+  .content { padding: 18px 14px 100px; }
+  .lesson-nav { flex-direction: column; }
+  .nav-pill { max-width: 100%; }
+  .lesson-nav .next { text-align: left; }
+
+  .bottom-nav { width: calc(100vw - 16px); gap: 4px; padding: 6px; }
+  .mb-item { width: 50px; height: 46px; }
+  .mb-item.active { width: 112px; }
+  .mb-label { font-size: 12.5px; }
+}
+
+/* ---------------- Desktop (> 960px) ---------------- */
+@media (min-width: 961px) {
+  .bottom-nav { display: none; }
+  .preview-mobile .bottom-nav { display: flex; }
+}

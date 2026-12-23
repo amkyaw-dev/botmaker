@@ -1,0 +1,47 @@
+/* ============================================================
+   Search Bar (editorial, hairline)
+   ============================================================ */
+.search-box { position: relative; margin-bottom: 18px; }
+.search-box input {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  padding: 10px 14px 10px 40px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 160ms ease;
+}
+.search-box input:focus { border-color: var(--accent-terracotta); }
+.search-box input::placeholder { color: var(--text-secondary); }
+.search-box .search-ic {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  display: inline-flex;
+}
+.search-empty { text-align: center; color: var(--text-secondary); padding: 40px 10px; font-family: var(--font-serif); font-size: 18px; }
+
+.pwa-install {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-terracotta);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13.5px;
+  cursor: pointer;
+  z-index: 150;
+  transition: background-color 160ms ease;
+}
+.pwa-install:hover { background: var(--accent-hover); }
