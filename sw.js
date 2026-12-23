@@ -1,5 +1,5 @@
 /* AmkyawDev Bot Documentary — Offline Service Worker */
-const CACHE_VERSION = 'amkyawdev-v3.5';
+const CACHE_VERSION = 'amkyawdev-v3.6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,10 @@ const CORE_ASSETS = [
   './js/data/docs.js',
   './assets/icons/Nav-Button.svg',
   './assets/icons/logo.svg',
+  './assets/favicon/favicon-32x32.png?v=2',
+  './assets/favicon/apple-touch-icon.png?v=2',
+  './assets/favicon/android-chrome-192x192.png?v=2',
+  './assets/favicon/android-chrome-512x512.png?v=2',
   './assets/fonts/NotoSansMyanmar-var.woff2',
 ];
 
