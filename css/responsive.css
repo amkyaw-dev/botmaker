@@ -150,7 +150,7 @@
   .docs-grid { grid-template-columns: 1fr; }
   .docs-toc { position: static; }
   .main-footer { padding-bottom: 92px; }
-  .pwa-install { bottom: 84px; right: 16px; }
+  .pwa-fab { bottom: 88px; right: 16px; }
 }
 
 /* ---------------- Small phones (< 480px) ---------------- */
