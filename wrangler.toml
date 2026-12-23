@@ -6,7 +6,7 @@ workers_dev = true
 
 # Static Website Assets
 [assets]
-directory = "./"
+directory = "./index.html"
 binding = "ASSETS"
 run_worker_first = true
 not_found_handling = "404-page"
